@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatPDF</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icons/icon-32.png" alt="ChatPDF" width="22" height="22">
+        <span class="wordmark">ChatPDF</span>
+      </div>
+      <span class="badge" id="status-badge" data-state="checking">Checking</span>
+    </header>
+
+    <section class="conversation-card" aria-live="polite">
+      <h1 class="conv-title" id="conv-title">Checking current tab…</h1>
+      <p class="conv-meta" id="conv-meta">Looking for an open ChatGPT conversation.</p>
+      <p class="conv-warning" id="conv-warning" hidden></p>
+    </section>
+
+    <section class="settings" aria-label="PDF settings">
+      <div class="field">
+        <label class="field-label" for="input-filename">File name</label>
+        <input
+          class="field-input"
+          id="input-filename"
+          type="text"
+          maxlength="100"
+          placeholder="conversation-title"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="select-page-size">Page size</label>
+          <select class="field-select" id="select-page-size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="select-theme">Theme</label>
+          <select class="field-select" id="select-theme">
+            <option value="botanical">Botanical</option>
+            <option value="editorial">Editorial</option>
+            <option value="minimal">Minimal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row field-row-tight">
+        <div class="field">
+          <label class="field-label" for="select-margin">Margins</label>
+          <select class="field-select" id="select-margin">
+            <option value="compact">Compact (12 mm)</option>
+            <option value="standard">Standard (20 mm)</option>
+            <option value="generous">Generous (25 mm)</option>
+          </select>
+        </div>
+
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="check-hf" checked>
+            <span>Header &amp; footer</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="check-pages" checked>
+            <span>Page numbers</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="action">
+      <button class="btn-export" id="btn-export" type="button" disabled>
+        <span class="btn-spinner" id="btn-spinner" aria-hidden="true" hidden></span>
+        <span id="btn-label">Export PDF</span>
+      </button>
+      <p class="status-msg" id="status-msg" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <footer class="footer">
+      <span>Local only · Exports current conversation</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

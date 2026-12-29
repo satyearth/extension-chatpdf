@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ChatPDF">
+  <rect width="128" height="128" rx="26" fill="#286044"/>
+  <!-- Centered printed sheet silhouette with dog-ear corner (x:26..102, y:22..106) -->
+  <path d="M32 22h48l22 22v56a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="#FFFFFF"/>
+  <path d="M80 22v16a6 6 0 0 0 6 6h16z" fill="#CFE0D6"/>
+  <!-- Editorial dialogue lines -->
+  <rect x="40" y="42" width="28" height="6.5" rx="3.25" fill="#286044"/>
+  <rect x="40" y="57.5" width="48" height="6" rx="3" fill="#CED6D7"/>
+  <rect x="40" y="70.5" width="41" height="6" rx="3" fill="#CED6D7"/>
+  <!-- Subtle accent footer mark -->
+  <rect x="40" y="85" width="22" height="5.5" rx="2.75" fill="#658D76"/>
+  <circle cx="84" cy="87.75" r="4.25" fill="#286044"/>
+</svg>

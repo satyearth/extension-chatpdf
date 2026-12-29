@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatPDF — Print Preview</title>
+  <link rel="stylesheet" href="pdf.css">
+  <style id="chatpdf-page-style"></style>
+</head>
+<body data-theme="botanical">
+  <header class="toolbar" id="toolbar" aria-label="PDF export controls">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <img src="../assets/icons/icon-32.png" alt="ChatPDF icon" width="22" height="22">
+        <span class="toolbar-wordmark">ChatPDF</span>
+        <span class="toolbar-summary" id="summary">Loading…</span>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="ctrl-group">
+          <label for="opt-filename">Filename</label>
+          <input class="ctrl-input" id="opt-filename" type="text" maxlength="100" placeholder="conversation-title">
+        </div>
+
+        <div class="ctrl-group">
+          <label for="opt-size">Page</label>
+          <select class="ctrl-select" id="opt-size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="opt-margin">Margins</label>
+          <select class="ctrl-select" id="opt-margin">
+            <option value="compact">Compact</option>
+            <option value="standard">Standard</option>
+            <option value="generous">Generous</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="opt-theme">Theme</label>
+          <select class="ctrl-select" id="opt-theme">
+            <option value="botanical">Botanical</option>
+            <option value="editorial">Editorial</option>
+            <option value="minimal">Minimal</option>
+          </select>
+        </div>
+
+        <label class="ctrl-check">
+          <input type="checkbox" id="opt-hf">
+          <span>Header &amp; footer</span>
+        </label>
+
+        <label class="ctrl-check">
+          <input type="checkbox" id="opt-pages">
+          <span>Page numbers</span>
+        </label>
+
+        <button class="btn-print" id="btn-print" type="button" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6V2.5h8V6M4 12H2.5V7.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1V12H12M4.5 9.5h7v4h-7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>Save as PDF</span>
+        </button>
+      </div>
+    </div>
+    <p class="toolbar-hint">
+      In the print dialog, choose <strong>Save as PDF</strong> as the destination. Disable the browser’s own “Headers and footers” option to avoid duplicate margin text.
+    </p>
+  </header>
+
+  <main class="sheet-stage" id="sheet-stage">
+    <article class="sheet" id="sheet" data-size="a4" data-margin="standard" hidden></article>
+    <section class="state-panel" id="state-panel">
+      <h1 id="state-title">Preparing document…</h1>
+      <p id="state-message">Reading the extracted conversation from temporary browser memory.</p>
+    </section>
+  </main>
+
+  <script src="highlighter.js"></script>
+  <script src="templates.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

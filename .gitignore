@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp & logs
+*.log
+tmp/
+temp/
+.cache/
+.impeccable/
+
+# Local environment files
+.env
+.env.*
+
+# Node (in case local tools are used)
+node_modules/
+
+# Test / export artifacts
+*.pdf
+test-output/
+screenshots/
